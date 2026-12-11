@@ -1,0 +1,29 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"    # MQTT
+      - "8883:8883"    # MQTTS (secure)
+      - "9001:9001"    # WebSockets
+    volumes:
+      - ./config:/mosquitto/config
+      - ./data:/mosquitto/data
+      - ./log:/mosquitto/logservices
+
+  database-server:
+    image: mysql:8.4.13
+    container_name: database-server
+    restart: unless-stopped
+    ports:
+       - "3307:3306"
+    environment:
+       MYSQL_ROOT_PASSWORD: root
+       MYSQL_PASSWORD: root
+       MYSQL_DATABASE: alberts
+    volumes:
+       - database-files:/var/lib/mysql
+
+volumes:
+  database-files: {}
