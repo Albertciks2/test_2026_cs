@@ -1,0 +1,16 @@
+services:
+  publisher:
+    build: ./publisher
+    container_name: cpu_temp_publisher
+    env_file:
+      - .env
+    network_mode: host
+    restart: unless-stopped
+
+  subscriber:
+    build: ./subscriber
+    container_name: cpu_temp_subscriber
+    env_file:
+      - .env
+    network_mode: host
+    restart: unless-stopped
